@@ -57,6 +57,19 @@ const schema = z.object({
 
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
   ENABLE_DEV_SEED_LOGIN: bool(false),
+
+  // ---------- WhatsApp Bot (Nação Tech) ----------
+  ZAPI_INSTANCE_ID: z.string().optional().default(''),
+  ZAPI_TOKEN: z.string().optional().default(''),
+  ZAPI_CLIENT_TOKEN: z.string().optional().default(''),
+
+  // ---------- Firebase Admin (Nação Task) ----------
+  FIREBASE_PROJECT_ID: z.string().optional().default(''),
+  FIREBASE_CLIENT_EMAIL: z.string().optional().default(''),
+  FIREBASE_PRIVATE_KEY: z.string().optional().default(''),
+
+  // ---------- Anthropic (Claude AI) ----------
+  ANTHROPIC_API_KEY: z.string().optional().default(''),
 });
 
 export type Env = z.infer<typeof schema>;
